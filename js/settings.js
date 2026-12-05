@@ -10,14 +10,14 @@ export const SETTINGS = {
   // Hur mycket man skrollar för varje del (i skärmhöjder).
   scroll: {
     hero: 0.05,          // startsidan innan något händer
-    dive: 1.0,          // inflygningen genom molnen ner till första stoppet
-    hold: 0.6,          // hur länge boomerangen stannar vid varje stopp
+    dive: 0.5,          // inflygningen genom molnen ner till första stoppet
+    hold: 0.5,          // hur länge boomerangen stannar vid varje stopp
     // mellan två stopp: legBase + vägens längd × legPerUnit, men minst legMin
     legBase: 0.1,
     legPerUnit: 0.35,
-    legMin: 0.8,
-    return: 1.5,        // tillbakaflygningen norrut upp till himlen på slutet
-    end: 0.6,           // slutbilden ("Den kommer alltid tillbaka.")
+    legMin: 0.5,
+    return: 0.5,        // tillbakaflygningen norrut upp till himlen på slutet
+    end: 0.2,           // slutbilden ("Den kommer alltid tillbaka.")
     smoothing: 0.5,    // sekunder, hur mjukt bilden följer scrollen (lägre = mer direkt)
     snapToStops: true,  // snäpp mjukt till stoppen när man slutar skrolla
   },
