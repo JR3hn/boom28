@@ -18,7 +18,7 @@ export const SETTINGS = {
     legMin: 1.3,
     return: 2.6,        // tillbakaflygningen norrut upp till himlen på slutet
     end: 0.9,           // slutbilden ("Den kommer alltid tillbaka.")
-    smoothing: 0.55,    // sekunder, hur mjukt bilden följer scrollen (lägre = mer direkt)
+    smoothing: 0.85,    // sekunder, hur mjukt bilden följer scrollen (lägre = mer direkt)
     snapToStops: true,  // snäpp mjukt till stoppen när man slutar skrolla
   },
 
