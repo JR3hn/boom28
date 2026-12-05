@@ -19,7 +19,28 @@ export const SETTINGS = {
     return: 0.5,        // tillbakaflygningen norrut upp till himlen på slutet
     end: 0.2,           // slutbilden ("Den kommer alltid tillbaka.")
     smoothing: 0.5,    // sekunder, hur mjukt bilden följer scrollen (lägre = mer direkt)
-    snapToStops: true,  // snäpp mjukt till stoppen när man slutar skrolla
+    snapToStops: true,  // långsam skroll snäpper mjukt till stoppen när man släpper nära ett (av under autoflygningen)
+  },
+
+  // ---------------------------------------------------------------- AUTOFLYGNING (js/glide.js)
+  // Rejäl skroll/swipe → boomerangen flyger själv till nästa stopp. Långsam skroll scrubbar fritt.
+  glide: {
+    flickSpeed: 2,         // skärmhöjder/s: skrollar man fortare än så startar autoflygningen
+    window: 0.08,          // sekunder bakåt som farten mäts över
+    margin: 0.02,          // skärmhöjder: står man så nära ett stopp räknas det som "här", inte "nästa"
+    secondsPerScreen: 2.2, // tempot: sekunder per skärmhöjd tidslinje (längre väg = längre flygning)
+    holdWeight: 0.1,       // hur mycket hållen vid stoppen räknas i autoflygningens tempo (0 = ingen paus alls, 1 = full paus)
+    min: 1.6,              // sekunder, kortaste flygningen mellan två stopp
+    skyMin: 3,             // sekunder, kortaste inflygningen och tillbakaflygningen
+    max: 5,                // sekunder, längsta flygningen (t.ex. långt hopp från platslistan)
+    quiet: 0.2,            // sekunder hjul/finger måste vila efter landning innan sidan låses upp (sväljer trackpadens efterglid)
+    // Gester under flygningen (sidan är låst): samma riktning = ett stopp till, motsatt = vänd
+    stackFrom: 0.55,       // andel av flygningen (0–1) innan en gest framåt kan lägga till ett stopp, dvs. när den nästan är framme
+    stackDistance: 0.15,   // skärmhöjder hjul som en ny gest måste ge för att räknas
+    gap: 0.12,             // sekunder utan hjul = nästa hjulhändelse är en ny gest
+    rise: 2,               // hjulsteg som växer så här många gånger efter att ha minskat = ny gest (inte efterglid)
+    minDelta: 4,           // px, mindre hjulsteg än så räknas aldrig som ny gest (brus)
+    turnBack: 0.5,         // vid vändning: hur långt den får fortsätta bakåt innan den svänger (andel av sträckan)
   },
 
   // ---------------------------------------------------------------- FLYGNING

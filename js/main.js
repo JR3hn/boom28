@@ -13,6 +13,7 @@ import { createPoses } from './poses.js';
 import { createOverlay } from './overlay.js';
 import { createCrossfade } from './crossfade.js';
 import { restoreScroll } from './scroll-restore.js';
+import { createGlide } from './glide.js';
 import { createReduced } from './reduced.js';
 import { setupEdit, setupTune } from './tools.js';
 
@@ -101,8 +102,17 @@ async function init() {
   let vh = innerHeight, vw = innerWidth;
   const track = root.querySelector('.tour__track');
   const tourTop = () => root.getBoundingClientRect().top + scrollY;
-  const scrollU = () => clamp((scrollY - tourTop()) / vh, 0, tl.total);
-  const scrollToU = u => scrollTo({ top: tourTop() + u * vh, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  const rawU = () => (scrollY - tourTop()) / vh;
+  const scrollU = () => clamp(rawU(), 0, tl.total);
+  let jumping = false; // läses av snurret i frame()
+
+  // Rejäl gest → autoflygning till nästa stopp, långsam skroll → fri scrub (se glide.js)
+  const glide = createGlide({
+    tl, anchorUs: anchors(tl).map(a => a.u), rawU,
+    scrollToRaw: u => scrollTo(0, tourTop() + u * vh),
+    blocked: () => jumping || reducedMotion.matches,
+  });
+  const scrollToU = u => (reducedMotion.matches ? scrollTo(0, tourTop() + u * vh) : glide.to(u));
   const overlay = createOverlay(root, tour, stops, anchors(tl), scrollToU);
 
   // "Hoppa till info" spolar snabbt genom turen i stället för att hoppa blint, så man ser att den finns.
@@ -110,11 +120,11 @@ async function init() {
   // Snäppet stängs av under tiden, annars drar snäpp-punkterna i scrollen. Reducerad rörelse: vanligt hopp.
   // Kurvan: tiden förvrids först (1 − (1−t)^glide) och mjukas sedan i båda ändar med ease, så starten är
   // mjuk, toppfarten kommer tidigt och resten är en lång inbromsning. Det ger "glid", inte "kast".
-  let jumping = false; // läses av snurret i frame()
   root.querySelector('.tour__jump')?.addEventListener('click', e => {
     const target = document.getElementById('info');
     if (!target || reducedMotion.matches) return;
     e.preventDefault();
+    glide.cancel();
     const from = scrollY, to = target.getBoundingClientRect().top + scrollY;
     const t0 = performance.now(), html = document.documentElement;
     let alive = true;
@@ -171,7 +181,8 @@ async function init() {
     last = now; time += dt;
     if (!visible) return;
     const reduce = reducedMotion.matches;
-    const u = reduce ? reducedU(scrollU(), dt) : followScroll(scrollU(), dt);
+    if (reduce) glide.cancel();
+    const u = reduce ? reducedU(scrollU(), dt) : glide.step(now, spring) ? spring.x : followScroll(scrollU(), dt);
 
     const { seg, t } = poses.compute(u);
     camera.position.copy(pose.pos);

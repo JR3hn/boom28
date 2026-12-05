@@ -26,6 +26,8 @@ export function setupEdit(canvas, camera, toLatLon) {
 
 // [etikett, grupp i SETTINGS, nyckel, min, max, steg]
 const TUNE = [
+  ['Autoflygning: gestfart som startar (skärmh/s)', 'glide', 'flickSpeed', 0.5, 6, 0.1],
+  ['Autoflygning: sekunder per skärmhöjd', 'glide', 'secondsPerScreen', 0.8, 5, 0.1],
   ['Snurr: boomeranglängder per varv', 'spin', 'lengthsPerRev', 1, 12, 0.5],
   ['Snurr: förstärkning mellan stoppen', 'spin', 'legBoost', 1, 8, 0.1],
   ['Kamera: sidbyte (hur långt åt sidan)', 'camera.chase', 'sway', 0, 1.2, 0.05],

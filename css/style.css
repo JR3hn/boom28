@@ -1,6 +1,6 @@
 /* Startsidans 3D-tur. Typsnitt och färger: css/base.css. Sidhuvud, meny och sidfot: css/site.css. */
 
-html { scroll-snap-type: y proximity; }
+html { scroll-snap-type: y proximity; scrollbar-gutter: stable; } /* gutter: ingen sidledsryckning när autoflygningen låser scrollen */
 
 /* ---------- Turen ---------- */
 .tour { position: relative; }
